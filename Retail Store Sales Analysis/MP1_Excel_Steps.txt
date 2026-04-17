@@ -1,0 +1,115 @@
+MINI PROJECT 1: Retail Store Sales Analysis
+Excel Analysis — Step-by-Step Instructions
+Dataset: sales_data.csv
+============================================================
+
+SECTION A: IMPORT THE DATASET
+─────────────────────────────────────────────────────────────
+Step 1: Open Microsoft Excel.
+Step 2: Click the "Data" tab in the top ribbon.
+Step 3: Click "Get Data" → "From File" → "From Text/CSV".
+Step 4: Browse and select the file "sales_data.csv".
+Step 5: In the preview window that opens, confirm the delimiter is set to "Comma".
+Step 6: Click "Load" to import the data into Sheet 1.
+Step 7: The dataset will appear with columns:
+        order_id | order_date | city | product | category | quantity | price
+
+─────────────────────────────────────────────────────────────
+SECTION B: CREATE THE TOTAL SALES COLUMN
+─────────────────────────────────────────────────────────────
+Step 1: Click on cell H1 and type the header: Total Sales
+Step 2: Click on cell H2 and type the formula:  =F2*G2
+        (This multiplies quantity [F2] by price [G2])
+Step 3: Press Enter.
+Step 4: Click back on H2, then drag the fill handle (small green square at
+        bottom-right of cell) down to H6 to auto-fill the formula for all rows.
+Step 5: Your Total Sales values should be:
+        Row 2: 100000  (Laptop: 2 × 50000)
+        Row 3:  60000  (Mobile: 3 × 20000)
+        Row 4:  10000  (Headphones: 5 × 2000)
+        Row 5:   6000  (Keyboard: 4 × 1500)
+        Row 6:  50000  (Laptop: 1 × 50000)
+
+─────────────────────────────────────────────────────────────
+SECTION C: SORT PRODUCTS BY HIGHEST SALES VALUE
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside your data table.
+Step 2: Go to "Data" tab → Click "Sort".
+Step 3: In the Sort dialog box:
+        - "Sort by" → Select "Total Sales" (column H)
+        - "Order"   → Select "Largest to Smallest"
+Step 4: Click "OK".
+Step 5: The table will now be sorted with the highest-revenue order on top.
+
+─────────────────────────────────────────────────────────────
+SECTION D: FILTER SALES BASED ON CITY
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside your data table.
+Step 2: Go to "Data" tab → Click "Filter" (funnel icon).
+Step 3: Dropdown arrows will appear on each column header.
+Step 4: Click the dropdown arrow on the "city" column (Column C).
+Step 5: Uncheck "Select All", then check only "Pune" (or whichever city you want).
+Step 6: Click "OK". Only rows with that city will be visible.
+Step 7: To remove the filter: Data tab → Click "Clear" button.
+
+─────────────────────────────────────────────────────────────
+SECTION E: CREATE PIVOT TABLE (Product vs City → Total Sales)
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside your data table.
+Step 2: Go to "Insert" tab → Click "PivotTable".
+Step 3: In the dialog box:
+        - "Table/Range" will auto-fill with your data range.
+        - Select "New Worksheet" for placement.
+Step 4: Click "OK". A new sheet opens with the PivotTable panel.
+Step 5: In the "PivotTable Fields" panel on the right:
+        - Drag "product"    → to the ROWS area
+        - Drag "city"       → to the COLUMNS area
+        - Drag "Total Sales"→ to the VALUES area
+Step 6: Ensure the Values field shows "Sum of Total Sales"
+        (right-click it → "Value Field Settings" → "Sum" if needed).
+Step 7: Your Pivot Table will now show a cross-tab of product vs city sales.
+
+─────────────────────────────────────────────────────────────
+SECTION F: IDENTIFY BEST-PERFORMING PRODUCT AND CITY
+─────────────────────────────────────────────────────────────
+Step 1: In a blank area of your sheet (e.g., cell J1), type:  Best Product
+Step 2: In cell K1, type the formula:
+        =INDEX(B2:B6, MATCH(MAX(H2:H6), H2:H6, 0))
+        (This finds the product name corresponding to the maximum Total Sales)
+Step 3: In cell J2, type:  Best City
+Step 4: In cell K2, type the formula:
+        =INDEX(C2:C6, MATCH(MAX(H2:H6), H2:H6, 0))
+        (Same logic — finds the city of the highest-value order)
+
+─────────────────────────────────────────────────────────────
+SECTION G: VISUALIZATION TASKS IN EXCEL
+─────────────────────────────────────────────────────────────
+
+--- Bar Chart: Product vs Total Sales ---
+Step 1: Select the "product" column (B1:B6) while holding Ctrl,
+        also select the "Total Sales" column (H1:H6).
+Step 2: Go to "Insert" tab → Click "Bar Chart" → Choose "Clustered Bar".
+Step 3: Right-click the chart → "Add Chart Element" → "Axis Titles":
+        - Horizontal axis title: "Product"
+        - Vertical axis title: "Total Sales (₹)"
+Step 4: Right-click the chart title and type: "Product vs Total Sales"
+Step 5: Move the chart to a convenient location on the sheet.
+
+--- Pie Chart: Category Sales Distribution ---
+Step 1: In a blank area, create a summary table:
+        | Category    | Revenue  |
+        | Electronics | =SUMIF(E2:E6,"Electronics",H2:H6) |
+        | Accessories | =SUMIF(E2:E6,"Accessories",H2:H6) |
+Step 2: Select that 2-column summary table.
+Step 3: Go to "Insert" → "Pie Chart" → "2-D Pie".
+Step 4: Right-click → "Add Data Labels" → "More Data Label Options"
+        → check "Percentage".
+Step 5: Title the chart: "Category Sales Distribution"
+
+--- Line Chart: Sales by Date ---
+Step 1: Sort the data by "order_date" (Column B) ascending.
+Step 2: Select the "order_date" column (B1:B6) while holding Ctrl,
+        also select the "Total Sales" column (H1:H6).
+Step 3: Go to "Insert" → "Line Chart" → "Line with Markers".
+Step 4: Title the chart: "Sales Trend by Date"
+Step 5: Add axis labels: X-axis = "Order Date", Y-axis = "Total Sales (₹)"

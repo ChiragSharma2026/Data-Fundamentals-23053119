@@ -1,0 +1,76 @@
+MINI PROJECT 3: Employee Salary Analysis
+Excel Analysis — Step-by-Step Instructions
+Dataset: employees.csv
+============================================================
+
+SECTION A: IMPORT THE DATASET
+─────────────────────────────────────────────────────────────
+Step 1: Open Microsoft Excel.
+Step 2: Go to "Data" tab → "Get Data" → "From File" → "From Text/CSV".
+Step 3: Select the "employees.csv" file.
+Step 4: Confirm delimiter is "Comma" in the preview window.
+Step 5: Click "Load". Columns will appear:
+        emp_id | name | department | experience | salary | city
+
+─────────────────────────────────────────────────────────────
+SECTION B: SORT EMPLOYEES BY SALARY
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside the data table.
+Step 2: Go to "Data" tab → Click "Sort".
+Step 3: In the Sort dialog:
+        - "Sort by" → "salary" (Column E)
+        - "Order"   → "Largest to Smallest"
+Step 4: Click "OK".
+Step 5: Neha (₹70,000) should now appear at the top.
+
+─────────────────────────────────────────────────────────────
+SECTION C: CREATE PIVOT TABLE (Department vs Average Salary)
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside the data table.
+Step 2: Go to "Insert" tab → Click "PivotTable".
+Step 3: Select "New Worksheet" → Click "OK".
+Step 4: In the PivotTable Fields panel:
+        - Drag "department" → to the ROWS area
+        - Drag "salary"     → to the VALUES area
+Step 5: Right-click "Sum of salary" in Values → "Value Field Settings".
+Step 6: Select "Average" → Click "OK".
+Step 7: Right-click the values → "Number Format" → "Currency" → "OK".
+Step 8: Your pivot table now shows average salary per department:
+        Finance → ₹70,000
+        HR      → ₹45,000
+        IT      → ₹52,500
+
+─────────────────────────────────────────────────────────────
+SECTION D: COMPARE EXPERIENCE vs SALARY
+─────────────────────────────────────────────────────────────
+Step 1: Return to the data sheet.
+Step 2: Select the "experience" column (D1:D6) while holding Ctrl,
+        also select the "salary" column (E1:E6).
+Step 3: Go to "Insert" → "Scatter Chart" → "Scatter with only Markers".
+Step 4: Title the chart: "Experience vs Salary"
+Step 5: Add axis titles: X = "Years of Experience", Y = "Salary (₹)"
+Step 6: Observe if employees with more experience tend to earn more.
+
+─────────────────────────────────────────────────────────────
+SECTION E: VISUALIZATION TASKS IN EXCEL
+─────────────────────────────────────────────────────────────
+
+--- Histogram: Salary Distribution ---
+Step 1: Select the "salary" column (E1:E6).
+Step 2: Go to "Insert" → "Statistical Charts" (icon with histogram) → "Histogram".
+Step 3: Excel auto-groups salaries into bins.
+Step 4: Right-click X-axis → "Format Axis" → adjust "Bin Width" to 10000 if needed.
+Step 5: Title it: "Salary Distribution"
+
+--- Bar Chart: Department Salary Comparison ---
+Step 1: In a blank area, create a summary table:
+        | Department | Avg Salary                          |
+        | IT         | =AVERAGEIF(C2:C6,"IT",E2:E6)        |
+        | HR         | =AVERAGEIF(C2:C6,"HR",E2:E6)        |
+        | Finance    | =AVERAGEIF(C2:C6,"Finance",E2:E6)   |
+Step 2: Select the 2-column summary.
+Step 3: Go to "Insert" → "Bar Chart" → "Clustered Bar".
+Step 4: Title it: "Average Salary by Department"
+
+--- Scatter Plot: Experience vs Salary ---
+(See Section D above — scatter chart already created there.)

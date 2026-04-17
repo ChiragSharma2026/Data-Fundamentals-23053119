@@ -1,0 +1,6 @@
+order_id,order_date,city,product,category,quantity,price
+1001,10-01-2025,Pune,Laptop,Electronics,2,50000
+1002,11-01-2025,Mumbai,Mobile,Electronics,3,20000
+1003,11-01-2025,Pune,Headphones,Accessories,5,2000
+1004,12-01-2025,Nagpur,Keyboard,Accessories,4,1500
+1005,13-01-2025,Mumbai,Laptop,Electronics,1,50000

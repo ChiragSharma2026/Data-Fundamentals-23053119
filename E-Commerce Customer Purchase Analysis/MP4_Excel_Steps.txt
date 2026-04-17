@@ -1,0 +1,89 @@
+MINI PROJECT 4: E-Commerce Customer Purchase Analysis
+Excel Analysis — Step-by-Step Instructions
+Dataset: purchases.csv
+============================================================
+
+SECTION A: IMPORT THE DATASET
+─────────────────────────────────────────────────────────────
+Step 1: Open Microsoft Excel.
+Step 2: Go to "Data" tab → "Get Data" → "From File" → "From Text/CSV".
+Step 3: Browse and select the "purchases.csv" file.
+Step 4: Confirm delimiter is "Comma" in the preview window.
+Step 5: Click "Load". Columns will appear:
+        customer_id | customer_name | city | product | quantity | price
+
+─────────────────────────────────────────────────────────────
+SECTION B: CREATE THE TOTAL PURCHASE COLUMN
+─────────────────────────────────────────────────────────────
+Step 1: Click on cell G1 and type the header: Total Purchase
+Step 2: Click on cell G2 and type the formula:
+        =E2*F2
+        (E = quantity, F = price — multiplies both to get total spend)
+Step 3: Press Enter.
+Step 4: Click G2, then drag the fill handle down to G6.
+Step 5: Your values should be:
+        Arjun:  ₹20,000
+        Sneha:  ₹60,000
+        Akash:  ₹ 4,000
+        Ritu:   ₹25,000
+        Meena:  ₹40,000
+
+─────────────────────────────────────────────────────────────
+SECTION C: CREATE PIVOT TABLE FOR PRODUCT SALES
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside your data table.
+Step 2: Go to "Insert" tab → Click "PivotTable".
+Step 3: Select "New Worksheet" → Click "OK".
+Step 4: In the PivotTable Fields panel:
+        - Drag "product"        → to the ROWS area
+        - Drag "Total Purchase" → to the VALUES area
+Step 5: The Values area shows "Sum of Total Purchase" by default — keep it.
+Step 6: Your pivot table will show:
+        Headphones: ₹4,000
+        Laptop:    ₹60,000
+        Mobile:    ₹60,000
+        Tablet:    ₹25,000
+
+─────────────────────────────────────────────────────────────
+SECTION D: ANALYZE CITY-WISE REVENUE
+─────────────────────────────────────────────────────────────
+Step 1: In a blank area of your sheet, create this summary table:
+        | City   | Total Revenue                             |
+        | Mumbai | =SUMIF(C2:C6,"Mumbai",G2:G6)              |
+        | Pune   | =SUMIF(C2:C6,"Pune",G2:G6)                |
+        | Nagpur | =SUMIF(C2:C6,"Nagpur",G2:G6)              |
+Step 2: SUMIF adds Total Purchase values only for matching city rows.
+Step 3: Results should be:
+        Mumbai: ₹1,00,000
+        Pune:   ₹24,000
+        Nagpur: ₹25,000
+
+─────────────────────────────────────────────────────────────
+SECTION E: VISUALIZATION TASKS IN EXCEL
+─────────────────────────────────────────────────────────────
+
+--- Bar Chart: Product Sales ---
+Step 1: In the PivotTable sheet from Section C, click inside the Pivot Table.
+Step 2: Go to "PivotTable Analyze" tab → Click "PivotChart".
+Step 3: Select "Bar Chart" → "Clustered Bar" → Click "OK".
+Step 4: Title the chart: "Product Sales (Total Revenue)"
+Step 5: Move the chart to a clear area of the sheet.
+
+--- Pie Chart: City Sales Distribution ---
+Step 1: Select the city revenue summary table you created in Section D.
+Step 2: Go to "Insert" → "Pie Chart" → "2-D Pie".
+Step 3: Right-click the chart → "Add Data Labels" → "More Data Label Options"
+        → Check both "Category Name" and "Percentage".
+Step 4: Title the chart: "City Sales Distribution"
+
+--- Bar Chart: Customer Total Spending ---
+Step 1: In a blank area, create a summary:
+        | Customer | Spending                                   |
+        | Arjun    | =SUMIF(B2:B6,"Arjun",G2:G6)               |
+        | Sneha    | =SUMIF(B2:B6,"Sneha",G2:G6)               |
+        | Akash    | =SUMIF(B2:B6,"Akash",G2:G6)               |
+        | Ritu     | =SUMIF(B2:B6,"Ritu",G2:G6)                |
+        | Meena    | =SUMIF(B2:B6,"Meena",G2:G6)               |
+Step 2: Select this 2-column summary.
+Step 3: Go to "Insert" → "Bar Chart" → "Clustered Bar".
+Step 4: Title it: "Customer Total Spending"

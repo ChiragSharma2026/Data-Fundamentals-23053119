@@ -1,0 +1,92 @@
+MINI PROJECT 5: Hospital Patient Data Analysis
+Excel Analysis — Step-by-Step Instructions
+Dataset: patients.csv
+============================================================
+
+SECTION A: IMPORT THE DATASET
+─────────────────────────────────────────────────────────────
+Step 1: Open Microsoft Excel.
+Step 2: Go to "Data" tab → "Get Data" → "From File" → "From Text/CSV".
+Step 3: Browse and select "patients.csv".
+Step 4: Confirm delimiter is "Comma" in the preview window.
+Step 5: Click "Load". Columns will appear:
+        patient_id | age | gender | disease | doctor | treatment_cost
+
+─────────────────────────────────────────────────────────────
+SECTION B: CREATE PIVOT TABLE (Disease → Patient Count)
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside your data table.
+Step 2: Go to "Insert" tab → Click "PivotTable".
+Step 3: Select "New Worksheet" → Click "OK".
+Step 4: In the PivotTable Fields panel on the right:
+        - Drag "disease"    → to the ROWS area
+        - Drag "patient_id" → to the VALUES area
+Step 5: Right-click "Sum of patient_id" in VALUES area.
+Step 6: Select "Value Field Settings" → Change to "Count" → Click "OK".
+Step 7: Rename the Value header to "Patient Count" for clarity.
+Step 8: Your Pivot Table should show:
+        Diabetes:      2 patients
+        Fever:         1 patient
+        Flu:           1 patient
+        Heart Disease: 1 patient
+
+─────────────────────────────────────────────────────────────
+SECTION C: ADDITIONAL PIVOT TABLE (Doctor → Patient Count & Total Cost)
+─────────────────────────────────────────────────────────────
+Step 1: Go back to the data sheet and click inside the table.
+Step 2: Go to "Insert" → "PivotTable" → "New Worksheet" → "OK".
+Step 3: In the PivotTable Fields panel:
+        - Drag "doctor"         → to the ROWS area
+        - Drag "patient_id"     → to the VALUES area (set to Count)
+        - Drag "treatment_cost" → to the VALUES area (keep as Sum)
+Step 4: Your Pivot Table shows each doctor's patient count and total billing:
+        Dr Shah:     3 patients | ₹29,500
+        Dr Patil:    1 patient  | ₹2,000
+        Dr Kulkarni: 1 patient  | ₹1,500
+
+─────────────────────────────────────────────────────────────
+SECTION D: CALCULATE BASIC STATISTICS IN EXCEL
+─────────────────────────────────────────────────────────────
+Step 1: In a blank area, create a summary table:
+
+        | Metric                | Formula                   |
+        | Average Treatment Cost| =AVERAGE(F2:F6)           |
+        | Total Hospital Revenue| =SUM(F2:F6)               |
+        | Minimum Cost          | =MIN(F2:F6)               |
+        | Maximum Cost          | =MAX(F2:F6)               |
+        | Total Patients        | =COUNTA(A2:A6)            |
+
+Step 2: Format column F (treatment_cost) as currency:
+        Select F2:F6 → "Home" tab → "Number Format" → "Currency"
+
+─────────────────────────────────────────────────────────────
+SECTION E: VISUALIZATION TASKS IN EXCEL
+─────────────────────────────────────────────────────────────
+
+--- Pie Chart: Disease Distribution ---
+Step 1: Go to the Disease Pivot Table (from Section B).
+Step 2: Click inside the Pivot Table.
+Step 3: Go to "PivotTable Analyze" tab → Click "PivotChart".
+Step 4: Select "Pie" → "2-D Pie" → Click "OK".
+Step 5: Right-click the chart → "Add Data Labels"
+        → "More Data Label Options" → Check "Category Name" and "Percentage".
+Step 6: Title the chart: "Disease Distribution"
+
+--- Bar Chart: Doctor Workload ---
+Step 1: Go to the Doctor Pivot Table (from Section C).
+Step 2: Click inside it.
+Step 3: Go to "PivotTable Analyze" → "PivotChart".
+Step 4: Select "Bar Chart" → "Clustered Bar" → Click "OK".
+Step 5: The chart will show patient count per doctor.
+Step 6: Title the chart: "Doctor Workload — Patients Treated"
+
+--- Column Chart: Treatment Cost by Disease ---
+Step 1: In a blank area, create a summary:
+        | Disease       | Avg Cost                                    |
+        | Diabetes      | =AVERAGEIF(D2:D6,"Diabetes",F2:F6)          |
+        | Fever         | =AVERAGEIF(D2:D6,"Fever",F2:F6)             |
+        | Heart Disease | =AVERAGEIF(D2:D6,"Heart Disease",F2:F6)     |
+        | Flu           | =AVERAGEIF(D2:D6,"Flu",F2:F6)               |
+Step 2: Select that 2-column table.
+Step 3: Go to "Insert" → "Column Chart" → "Clustered Column".
+Step 4: Title it: "Average Treatment Cost by Disease"

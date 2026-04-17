@@ -1,0 +1,95 @@
+MINI PROJECT 2: Student Performance Analysis
+Excel Analysis — Step-by-Step Instructions
+Dataset: students.csv
+============================================================
+
+SECTION A: IMPORT THE DATASET
+─────────────────────────────────────────────────────────────
+Step 1: Open Microsoft Excel.
+Step 2: Go to "Data" tab → "Get Data" → "From File" → "From Text/CSV".
+Step 3: Select "students.csv" from your file browser.
+Step 4: Confirm delimiter is "Comma" in the preview window.
+Step 5: Click "Load". Data appears with columns:
+        student_id | name | department | math | science | programming | attendance
+
+─────────────────────────────────────────────────────────────
+SECTION B: CREATE THE AVERAGE MARKS COLUMN
+─────────────────────────────────────────────────────────────
+Step 1: Click on cell H1 and type the header: Average Marks
+Step 2: Click on cell H2 and type the formula:
+        =ROUND((D2+E2+F2)/3, 2)
+        (D=math, E=science, F=programming — averages all three and rounds to 2 decimals)
+Step 3: Press Enter.
+Step 4: Click on H2, then drag the fill handle down to H6 to fill all students.
+Step 5: Your values should be:
+        Amit:  84.33
+        Riya:  84.00
+        Karan: 69.00
+        Pooja: 92.67
+        Rahul: 57.67
+
+─────────────────────────────────────────────────────────────
+SECTION C: SORT STUDENTS BY HIGHEST AVERAGE MARKS
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside your data table.
+Step 2: Go to "Data" tab → Click "Sort".
+Step 3: In the Sort dialog:
+        - "Sort by" → "Average Marks" (Column H)
+        - "Order"   → "Largest to Smallest"
+Step 4: Click "OK".
+Step 5: Pooja (92.67) should now appear at the top and Rahul (57.67) at the bottom.
+
+─────────────────────────────────────────────────────────────
+SECTION D: APPLY CONDITIONAL FORMATTING TO HIGHLIGHT MARKS BELOW 60
+─────────────────────────────────────────────────────────────
+Step 1: Select all mark cells: D2:F6
+        (This covers math, science, and programming for all 5 students)
+Step 2: Go to "Home" tab → Click "Conditional Formatting" → "New Rule".
+Step 3: Select "Format only cells that contain".
+Step 4: Set the condition: "Cell Value" | "less than" | 60
+Step 5: Click "Format..." → Go to "Fill" tab → Choose a red or orange color.
+Step 6: Click "OK" twice.
+Step 7: Any cell with a score below 60 will now be highlighted in red.
+
+─────────────────────────────────────────────────────────────
+SECTION E: CREATE PIVOT TABLE (Department vs Average Marks)
+─────────────────────────────────────────────────────────────
+Step 1: Click any cell inside your data table.
+Step 2: Go to "Insert" tab → Click "PivotTable".
+Step 3: Select "New Worksheet" and click "OK".
+Step 4: In the PivotTable Fields panel on the right:
+        - Drag "department"    → to the ROWS area
+        - Drag "Average Marks" → to the VALUES area
+Step 5: Right-click the "Sum of Average Marks" in Values area.
+Step 6: Select "Value Field Settings" → Change to "Average" → Click "OK".
+Step 7: The Pivot Table will now show average marks per department:
+        CS → average of Amit, Riya, Rahul
+        IT → average of Karan, Pooja
+
+─────────────────────────────────────────────────────────────
+SECTION F: VISUALIZATION TASKS IN EXCEL
+─────────────────────────────────────────────────────────────
+
+--- Bar Chart: Student Average Marks ---
+Step 1: Select columns "name" (B1:B6) and "Average Marks" (H1:H6)
+        while holding Ctrl to multi-select.
+Step 2: Go to "Insert" → "Bar Chart" → "Clustered Bar".
+Step 3: Right-click the chart title and rename it: "Student Average Marks"
+Step 4: Add axis titles: Y-axis = "Student Name", X-axis = "Average Marks"
+
+--- Column Chart: Department Performance ---
+Step 1: In a blank area, create a small summary:
+        | Department | Avg Marks          |
+        | CS         | =AVERAGEIF(C2:C6,"CS",H2:H6)  |
+        | IT         | =AVERAGEIF(C2:C6,"IT",H2:H6)  |
+Step 2: Select those 2 columns.
+Step 3: Go to "Insert" → "Column Chart" → "Clustered Column".
+Step 4: Title it: "Department Performance Comparison"
+
+--- Scatter Plot: Attendance vs Average Marks ---
+Step 1: Select the "attendance" column (G1:G6) holding Ctrl,
+        then also select "Average Marks" column (H1:H6).
+Step 2: Go to "Insert" → "Scatter Chart" → "Scatter with only Markers".
+Step 3: Title it: "Attendance vs Average Marks"
+Step 4: Add axis labels: X = "Attendance (%)", Y = "Average Marks"
+Step 5: Observe if higher attendance students score higher marks.
